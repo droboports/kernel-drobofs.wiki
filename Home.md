@@ -6,15 +6,15 @@ In the `kernel` folder:
 
 ```
 source ../crosscompile.sh
-make mrproper ARCH=arm CROSS_COMPILE=arm-none-linux-gnueabi-
-make mv78200_defconfig ARCH=arm CROSS_COMPILE=arm-none-linux-gnueabi-
-make menuconfig ARCH=arm CROSS_COMPILE=arm-none-linux-gnueabi-
+make mrproper ARCH=arm CROSS_COMPILE=${HOST}-
+make mv78200_defconfig ARCH=arm CROSS_COMPILE=${HOST}-
+make menuconfig ARCH=arm CROSS_COMPILE=${HOST}-
 ```
 
 Pick the modules from the menu, and then:
 
 ```
-make modules ARCH=arm CROSS_COMPILE=arm-none-linux-gnueabi- CFLAGS_MODULE="-DMODULE -mlong-calls"
+make modules ARCH=arm CROSS_COMPILE=${HOST}- CFLAGS_MODULE="-DMODULE -mlong-calls"
 find . -name "*.ko"
 ```
 
